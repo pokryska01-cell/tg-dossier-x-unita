@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анна · @x_unita — досье</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --surface: #141a24;
+      --surface2: #1c2433;
+      --text: #e8ecf4;
+      --muted: #8b9bb5;
+      --accent: #3dd6c3;
+      --accent2: #f4a261;
+      --accent3: #e76f8a;
+      --gold: #d4a574;
+      --border: rgba(61, 214, 195, 0.15);
+      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(61, 214, 195, 0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(244, 162, 97, 0.06), transparent);
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header.hero {
+      text-align: center;
+      padding: 3rem 1rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+    .handle { color: var(--accent); font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .tagline {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 36em;
+      margin: 0 auto 1.75rem;
+      font-style: italic;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1.25rem;
+      min-width: 7rem;
+    }
+    .stat-tile strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--accent2);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-tile span { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    section { margin-bottom: 2.75rem; }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h2::before { content: "◆"; font-size: 0.6rem; color: var(--accent); }
+    p { margin-bottom: 0.85rem; color: var(--text); }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .chip {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .chip em { font-style: normal; color: var(--accent2); }
+    blockquote {
+      border-left: 3px solid var(--accent3);
+      padding: 0.75rem 0 0.75rem 1.25rem;
+      margin: 1rem 0;
+      font-size: 1.05rem;
+      color: #d0d8e8;
+    }
+    blockquote cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: normal;
+    }
+    .chart { margin-top: 1.25rem; }
+    .chart-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 140px;
+      padding-top: 0.5rem;
+    }
+    .bar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .bar {
+      width: 100%;
+      max-width: 28px;
+      background: linear-gradient(180deg, var(--accent), rgba(61, 214, 195, 0.35));
+      border-radius: 3px 3px 0 0;
+      min-height: 2px;
+    }
+    .bar-wrap.peak .bar { background: linear-gradient(180deg, var(--accent2), rgba(244, 162, 97, 0.4)); }
+    .bar-hour { font-size: 0.55rem; color: var(--muted); margin-top: 4px; }
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .wd {
+      text-align: center;
+      padding: 0.6rem 0.25rem;
+      background: var(--surface2);
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+    .wd strong { display: block; color: var(--accent2); font-size: 1rem; }
+    .wd.peak { border: 1px solid var(--accent2); }
+    .verdict {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+    }
+    .verdict p { font-size: 1.1rem; max-width: 38em; margin: 0 auto; }
+    .motif {
+      font-size: 2rem;
+      letter-spacing: 0.3em;
+      opacity: 0.25;
+      text-align: center;
+      margin: 2rem 0 -1rem;
+      user-select: none;
+    }
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .bars { height: 100px; }
+      .bar-hour { display: none; }
+      .bar-wrap:nth-child(odd) .bar-hour { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge">лохи и нищеброды · zlchatlox</div>
+      <h1>Анна</h1>
+      <p class="handle">@x_unita</p>
+      <p class="tagline">Химик на магистратуре, хозяйка завода и главный поставщик «жести» в общем чате — короткими репликами, зато каждый день.</p>
+      <div class="hero-stats">
+        <div class="stat-tile"><strong>9 757</strong><span>сообщений</span></div>
+        <div class="stat-tile"><strong>~20</strong><span>симв. в среднем</span></div>
+        <div class="stat-tile"><strong>38%</strong><span>ответы в тредах</span></div>
+        <div class="stat-tile"><strong>сен 25 — май 26</strong><span>период</span></div>
+      </div>
+    </header>
+
+    <p class="motif">🧪 ⚙️ 😎 жесть шма</p>
+
+    <section>
+      <h2>Резюме</h2>
+      <div class="card">
+        <p>В почти десяти тысячах реплик за девять месяцев складывается узнаваемый портрет: <strong>Аня из Харькова</strong>, магистрантка-химик (НУХТ, спектроскопия, лаборатории), которая уехала в Винницу, но ментально не переехала — и снова тянется к родному городу, к работе на производстве и к своему кругу в чате.</p>
+        <p>Она пишет <em>очень часто</em> и <em>очень коротко</em>: средняя длина ~20 символов, зато почти четыре тысячи сообщений — ответы в чужих ветках. Это не монологи, а постоянное присутствие: реагирует, уточняет, подкалывает, поддерживает, запускает ботов.</p>
+        <p>За шутками про «женатость», краша по имени Рома и вечной дуэлью с ботом Шма — практичный, тёплый человек: советует по здоровью, спорит об учёбе честно, гордится документом, который сама составила на заводе, и искренне переживает за друзей и за город.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Темы, к которым возвращается</h2>
+      <div class="card">
+        <p><strong>Химия и учёба.</strong> Магистратура, пары, лабы без света, ИК-спектроскопия, шутки про молекулы и «химиков по-другому не понять».</p>
+        <p><strong>Харьков.</strong> Стабильная ось идентичности: «столица мира», сравнение цен с Киевом и Винницей, планы вернуться работать, ностальгия по двору и заводам.</p>
+        <p><strong>Производство и еда.</strong> К концу периода — завод, цех мороженого, молоко, стандарты предприятия, аудит, «батрачка»; гордость за продукт, который делает сама.</p>
+        <p><strong>Чат как игра.</strong> Боты @shmalala_bot (тренировки, дуэли, «какой я котик») и kraft28 — ритуал; предсказания, гороскопы, голосования «шма кто сегодня…».</p>
+        <p><strong>Отношения в шутку и всерьёз.</strong> Бегущая линия про мужа/замужество, покрышку и Рому — смесь флирта и самоиронии; при этом чёткие границы в серьёзных темах (верность, уважение к партнёру).</p>
+        <p><strong>Война и быт.</strong> Реакции на обстрелы, тревоги, переезды — без пафоса, по-человечески: усталость, страх, чёрный юмор как разрядка.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Лексикон</h2>
+      <p class="muted">Слова и обороты, которые встречаются сотни раз — не случайный сленг, а язык этого чата.</p>
+      <div class="chips">
+        <span class="chip"><em>жесть</em></span>
+        <span class="chip"><em>шма</em> / тренировка</span>
+        <span class="chip"><em>покрышка</em></span>
+        <span class="chip"><em>предсказание</em></span>
+        <span class="chip"><em>Харьков</em> (с большой)</span>
+        <span class="chip"><em>завод</em></span>
+        <span class="chip"><em>химик</em></span>
+        <span class="chip"><em>котик</em> 🤯</span>
+        <span class="chip"><em>ыхвхаха</em></span>
+        <span class="chip"><em>пидор</em> → боту в дуэли</span>
+        <span class="chip"><em>эээ</em> / <em>щас</em></span>
+        <span class="chip"><em>в натуре</em></span>
+        <span class="chip"><em>спасибо</em> 💕</span>
+        <span class="chip"><em>лох</em> (ласково)</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Стиль общения</h2>
+      <div class="card">
+        <p><strong>Темп.</strong> Залпы коротких сообщений подряд — как живой групповой чат, а не эссе. Вопросы часто серии: «а сколько», «почему», «где», «шо».</p>
+        <p><strong>Тон.</strong> Ирония и подкол выше по частоте, чем агрессия; «добрая» и «крутая» про себя — не на пустом месте: есть забота (советы про диабет, фитобочку, поддержка при стрессе).</p>
+        <p><strong>Спор.</strong> Готова спорить о равенстве, науке, этике отношений — с аргументами, не только с мемами; может резко оборвать неуместное.</p>
+        <p><strong>Код-свитчинг.</strong> Русский + украинские вставки («шо», «та за шо», «їжа») — естественный микс, не показной.</p>
+        <p><strong>Эмодзи.</strong> 😎 в раннем периоде, позже 🤯, 💕, ❤️ — эмоциональные маркеры, не украшательство.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Характерные цитаты</h2>
+      <blockquote>
+        «Предсказание для @x_unita: В ближайшее время ты будешь клеем, на котором держится этот чат»
+        <cite>2025-09-11 — и она согласилась: «вово», «тут согласна»</cite>
+      </blockquote>
+      <blockquote>
+        «я добрая» · «добрее чем ты думаешь»
+        <cite>2025-09-10</cite>
+      </blockquote>
+      <blockquote>
+        «я химик… могу тебе показать как молекула танцует» · «по другому химию не понять»
+        <cite>2025-11-16</cite>
+      </blockquote>
+      <blockquote>
+        «главное шо в Харьков возвращаюсь» · «Харьков лучший город» · «Харьков столица мира»
+        <cite>2026-01 — 2026-05</cite>
+      </blockquote>
+      <blockquote>
+        «стандарт предприятия составила… распечатала… на первой странице что разработала я — нраааавится»
+        <cite>2026-04-08</cite>
+      </blockquote>
+      <blockquote>
+        «мне классно от себя, я крутая»
+        <cite>2026-01-07</cite>
+      </blockquote>
+      <blockquote>
+        «боже у меня такой пиздец в жизни… мне нужны смешнявки, чтобы расслабиться»
+        <cite>2026-01-02 — уязвимость за шуткой</cite>
+      </blockquote>
+      <blockquote>
+        «тяжелый вопрос, сложный ответ. дай мне молокозавод, без него как голая»
+        <cite>2026-05-04</cite>
+      </blockquote>
+      <blockquote>
+        «а в жизни я офисный сноб» · «занимаюсь прыжками в высоту и на дистанцию»
+        <cite>2026-05-20</cite>
+      </blockquote>
+      <blockquote>
+        «я сходила в цех где делают мороженое… мне дали три мороженных»
+        <cite>2026-05-20</cite>
+      </blockquote>
+    </section>
+
+    <section>
+      <h2>Активность</h2>
+      <div class="card">
+        <p>Пик — <strong>утро и день по UTC</strong> (9–13 часов): учёба, завод, чат между делом. Понедельник — самый говорливый день (2 378 сообщений); выходные тише, но не молчит.</p>
+        <div class="chart">
+          <div class="chart-label">Сообщения по часу суток (UTC)</div>
+          <div class="bars" id="hour-chart"></div>
+        </div>
+        <div class="weekdays">
+          <div class="wd peak"><span>Пн</span><strong>2378</strong></div>
+          <div class="wd"><span>Вт</span><strong>1203</strong></div>
+          <div class="wd"><span>Ср</span><strong>1535</strong></div>
+          <div class="wd"><span>Чт</span><strong>1340</strong></div>
+          <div class="wd"><span>Пт</span><strong>1453</strong></div>
+          <div class="wd"><span>Сб</span><strong>1063</strong></div>
+          <div class="wd"><span>Вс</span><strong>785</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Вердикт</h2>
+      <div class="verdict">
+        <p><strong>@x_unita</strong> в «лохах и нищебродах» — не случайный гость, а хронический пульс чата: химия и завод дают содержание, Харьков — компас, боты и мемы — ритм. За оболочкой из «жести» и дуэлей — человек, который учится, работает, шутит, чтобы не сойти с ума, и искренне болеет за своих. Досье собрано только из её собственных слов — без домыслов.</p>
+      </div>
+    </section>
+
+    <footer>
+      Источник: 9 757 текстовых сообщений @x_unita в t.me/zlchatlox · сен 2025 — май 2026<br>
+      Сгенерировано для личного досье · telegram-landing
+    </footer>
+  </div>
+  <script>
+    const hours = [8,30,2,15,108,192,417,506,484,684,802,725,845,756,478,456,295,378,569,666,673,383,217,68];
+    const max = Math.max(...hours);
+    const peak = 12;
+    const el = document.getElementById("hour-chart");
+    hours.forEach((n, h) => {
+      const wrap = document.createElement("div");
+      wrap.className = "bar-wrap" + (h === peak ? " peak" : "");
+      const bar = document.createElement("div");
+      bar.className = "bar";
+      bar.style.height = (n / max * 100) + "%";
+      const label = document.createElement("span");
+      label.className = "bar-hour";
+      label.textContent = h;
+      wrap.appendChild(bar);
+      wrap.appendChild(label);
+      el.appendChild(wrap);
+    });
+  </script>
+</body>
+</html>
